@@ -22,7 +22,10 @@ const SkillCard = ({ name }: SkillCardProps) => {
             onClick={() => setLiked((current) => !current)}
             type="button"
           >
-            <Heart fill={liked ? "currentColor" : "none"} size={18} />
+            <Heart
+              className={liked ? "fill-current text-(--lagoon-deep)" : ""}
+              size={18}
+            />
           </button>
         </div>
       </div>
