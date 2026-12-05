@@ -13,6 +13,8 @@ import { Route as IndexRouteImport } from './routes/index'
 import { Route as AboutRouteImport } from './routes/about'
 import { Route as DashboardRouteRouteImport } from './routes/dashboard/route'
 import { Route as FavoriteRouteImport } from './routes/favorite'
+import { Route as HelloRouteImport } from './routes/hello'
+import { Route as ApiHelloRouteImport } from './routes/api/hello'
 import { Route as DashboardIndexRouteImport } from './routes/dashboard/index'
 import { Route as DashboardSettingsRouteImport } from './routes/dashboard/settings'
 import { Route as DashboardSkillsRouteImport } from './routes/dashboard/skills'
@@ -38,6 +40,16 @@ const DashboardRouteRoute = DashboardRouteRouteImport.update({
 const FavoriteRoute = FavoriteRouteImport.update({
   id: '/favorite',
   path: '/favorite',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const HelloRoute = HelloRouteImport.update({
+  id: '/hello',
+  path: '/hello',
+  getParentRoute: () => rootRouteImport,
+} as any)
+const ApiHelloRoute = ApiHelloRouteImport.update({
+  id: '/api/hello',
+  path: '/api/hello',
   getParentRoute: () => rootRouteImport,
 } as any)
 const DashboardIndexRoute = DashboardIndexRouteImport.update({
@@ -77,6 +89,8 @@ export interface FileRoutesByFullPath {
   '/dashboard': typeof DashboardRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/favorite': typeof FavoriteRoute
+  '/hello': typeof HelloRoute
+  '/api/hello': typeof ApiHelloRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
   '/dashboard/skills': typeof DashboardSkillsRoute
   '/skills/$skillId': typeof SkillsSkillIdRoute
@@ -88,6 +102,8 @@ export interface FileRoutesByTo {
   '/': typeof IndexRoute
   '/about': typeof AboutRoute
   '/favorite': typeof FavoriteRoute
+  '/hello': typeof HelloRoute
+  '/api/hello': typeof ApiHelloRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
   '/dashboard/skills': typeof DashboardSkillsRoute
   '/skills/$skillId': typeof SkillsSkillIdRoute
@@ -101,6 +117,8 @@ export interface FileRoutesById {
   '/dashboard': typeof DashboardRouteRouteWithChildren
   '/about': typeof AboutRoute
   '/favorite': typeof FavoriteRoute
+  '/hello': typeof HelloRoute
+  '/api/hello': typeof ApiHelloRoute
   '/dashboard/settings': typeof DashboardSettingsRoute
   '/dashboard/skills': typeof DashboardSkillsRoute
   '/skills/$skillId': typeof SkillsSkillIdRoute
@@ -115,6 +133,8 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/about'
     | '/favorite'
+    | '/hello'
+    | '/api/hello'
     | '/dashboard/settings'
     | '/dashboard/skills'
     | '/skills/$skillId'
@@ -126,6 +146,8 @@ export interface FileRouteTypes {
     | '/'
     | '/about'
     | '/favorite'
+    | '/hello'
+    | '/api/hello'
     | '/dashboard/settings'
     | '/dashboard/skills'
     | '/skills/$skillId'
@@ -138,6 +160,8 @@ export interface FileRouteTypes {
     | '/dashboard'
     | '/about'
     | '/favorite'
+    | '/hello'
+    | '/api/hello'
     | '/dashboard/settings'
     | '/dashboard/skills'
     | '/skills/$skillId'
@@ -151,6 +175,8 @@ export interface RootRouteChildren {
   DashboardRouteRoute: typeof DashboardRouteRouteWithChildren
   AboutRoute: typeof AboutRoute
   FavoriteRoute: typeof FavoriteRoute
+  HelloRoute: typeof HelloRoute
+  ApiHelloRoute: typeof ApiHelloRoute
   SkillsSkillIdRoute: typeof SkillsSkillIdRoute
   SkillsIndexRoute: typeof SkillsIndexRoute
   UsersUsernameSkillsSkillIdRoute: typeof UsersUsernameSkillsSkillIdRoute
@@ -184,6 +210,20 @@ declare module '@tanstack/react-router' {
       path: '/favorite'
       fullPath: '/favorite'
       preLoaderRoute: typeof FavoriteRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/hello': {
+      id: '/hello'
+      path: '/hello'
+      fullPath: '/hello'
+      preLoaderRoute: typeof HelloRouteImport
+      parentRoute: typeof rootRouteImport
+    }
+    '/api/hello': {
+      id: '/api/hello'
+      path: '/api/hello'
+      fullPath: '/api/hello'
+      preLoaderRoute: typeof ApiHelloRouteImport
       parentRoute: typeof rootRouteImport
     }
     '/dashboard/': {
@@ -252,6 +292,8 @@ const rootRouteChildren: RootRouteChildren = {
   DashboardRouteRoute: DashboardRouteRouteWithChildren,
   AboutRoute: AboutRoute,
   FavoriteRoute: FavoriteRoute,
+  HelloRoute: HelloRoute,
+  ApiHelloRoute: ApiHelloRoute,
   SkillsSkillIdRoute: SkillsSkillIdRoute,
   SkillsIndexRoute: SkillsIndexRoute,
   UsersUsernameSkillsSkillIdRoute: UsersUsernameSkillsSkillIdRoute,
