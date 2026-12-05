@@ -1,4 +1,5 @@
 import SkillCard from "#/components/SkillCard";
+import { getPokemonFn } from "#/server.pokemon";
 import { createFileRoute, notFound, useRouter } from "@tanstack/react-router";
 
 const POKEMON_API_URL = "https://pokeapi.co/api/v2/pokemon?limit=10";
@@ -28,11 +29,8 @@ export const Route = createFileRoute("/")({
     return <div className="p-14 text-center">404 Not Found</div>;
   },
   loader: async () => {
-    const res = await fetch(POKEMON_API_URL);
-    if (!res.ok) {
-      throw new Error("Failed to fetch data");
-    }
-    const data = await res.json();
+    const data = await getPokemonFn();
+
     if (!data || !data.results || data.results.length === 0) {
       throw notFound();
     }
